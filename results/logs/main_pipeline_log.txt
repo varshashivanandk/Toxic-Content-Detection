@@ -1,0 +1,307 @@
+10:51:14  [INFO]  ============================================================
+10:51:14  [INFO]    Toxic Content Detection – HateBERT + BiLSTM
+10:51:14  [INFO]  ============================================================
+10:51:14  [INFO]    Device : cuda
+10:51:14  [INFO]    FP16   : True
+10:51:14  [INFO]    Training from scratch (HateBERT architecture).
+10:51:14  [INFO]  Loading tokenizer …
+10:51:14  [INFO]  Loading datasets …
+10:51:16  [INFO]  Jigsaw loaded -> 89,314 rows
+10:51:16  [INFO]    [balance] jigsaw: 89,314 -> 89,314 rows after balancing
+10:51:16  [INFO]      toxic           pos= 23275  neg:pos=2.8:1
+10:51:16  [INFO]      severe_toxic    pos=  5962  neg:pos=14.0:1
+10:51:16  [INFO]      obscene         pos= 15015  neg:pos=4.9:1
+10:51:16  [INFO]      threat          pos=  3270  neg:pos=26.3:1
+10:51:16  [INFO]      insult          pos= 14436  neg:pos=5.2:1
+10:51:16  [INFO]      identity_hate   pos=  5316  neg:pos=15.8:1
+10:51:16  [INFO]  IHC loaded -> 12,690 rows (real_hate=6345, non_hate=6345, source=jigsaw_clean)
+10:51:17  [INFO]  SBIC loaded -> 34,459 rows (toxic=17,137, clean=17,322)
+10:51:17  [INFO]    Merging SBIC  (34,459 rows) into training data …
+10:51:17  [INFO]  OLID loaded -> 12,924 rows (offensive=4,319, clean=8,605)  [TEST-ONLY]
+10:51:17  [INFO]  OLID split for short-text training exposure: 10,339 rows -> merged into training, 2,585 rows -> held out for generalization eval (offensive rate: train=0.334, heldout=0.334)
+10:51:17  [INFO]    Merging OLID-train (10,339 rows) into training data for short-text exposure -- combined extra_df: 44,798 rows
+10:51:17  [INFO]  HateXplain loaded -> 15,355 rows (toxic=9,123, clean=6,232)  [TEST-ONLY]
+10:51:17  [INFO]  Dataset composition chart saved -> /workspace/Toxic/outputs/dataset_composition.png
+10:51:17  [INFO]    Train batches : 3432
+10:51:17  [INFO]    Val   batches : 468
+10:51:17  [INFO]    Test  batches : 689
+10:51:17  [INFO]  Building model …
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+10:51:24  [INFO]  Training HateBERT+BiLSTM from scratch …
+10:52:00  [INFO]  Computed pos_weights from actual train loader (capped at 20):
+10:52:00  [INFO]    explicit[toxic          ] = 2.04  (was hardcoded 1.0)
+10:52:00  [INFO]    explicit[severe_toxic   ] = 13.84  (was hardcoded 5.0)
+10:52:00  [INFO]    explicit[obscene        ] = 4.90  (was hardcoded 1.5)
+10:52:00  [INFO]    explicit[threat         ] = 20.00  (was hardcoded 8.0)
+10:52:00  [INFO]    explicit[insult         ] = 5.15  (was hardcoded 1.5)
+10:52:00  [INFO]    explicit[identity_hate  ] = 15.84  (was hardcoded 4.0)
+10:52:00  [INFO]    implicit = 1.01  (was hardcoded 3.0)
+10:52:00  [INFO]  Domain-weighted sampler: 10,339 OLID rows get 3.0x weight out of 109,805 total training rows
+10:59:06  [INFO]  Epoch 1/3  [426s]  tr_loss=0.5649  va_loss=0.3899  expl_F1=0.7315  impl_F1=0.9725
+10:59:07  [INFO]    ↑  Saved best model 'best_hatebert_bilstm.pt'  (composite F1=0.8279)
+11:06:12  [INFO]  Epoch 2/3  [425s]  tr_loss=0.4635  va_loss=0.3805  expl_F1=0.8057  impl_F1=0.9783
+11:06:13  [INFO]    ↑  Saved best model 'best_hatebert_bilstm.pt'  (composite F1=0.8748)
+11:13:18  [INFO]  Epoch 3/3  [425s]  tr_loss=0.4366  va_loss=0.3787  expl_F1=0.8257  impl_F1=0.9799
+11:13:19  [INFO]    ↑  Saved best model 'best_hatebert_bilstm.pt'  (composite F1=0.8874)
+11:13:19  [INFO]    ✓ Stage 'training' saved to progress file.
+11:13:20  [INFO]  Training curves saved → /workspace/Toxic/outputs/training_curves.png
+11:13:38  [INFO]    threshold[toxic          ] = 0.75  (val F1=0.8415 vs 0.8342 at 0.5, n=13,680)
+11:13:38  [INFO]    threshold[severe_toxic   ] = 0.95  (val F1=0.8233 vs 0.7256 at 0.5, n=9,110)
+11:13:38  [INFO]    threshold[obscene        ] = 0.79  (val F1=0.9089 vs 0.8813 at 0.5, n=9,110)
+11:13:38  [INFO]    threshold[threat         ] = 0.95  (val F1=0.9459 vs 0.8520 at 0.5, n=9,110)
+11:13:38  [INFO]    threshold[insult         ] = 0.86  (val F1=0.8624 vs 0.8317 at 0.5, n=9,110)
+11:13:38  [INFO]    threshold[identity_hate  ] = 0.93  (val F1=0.8852 vs 0.7822 at 0.5, n=9,110)
+11:13:38  [INFO]  Calibrated thresholds saved -> /workspace/Toxic/outputs/calibrated_thresholds.json
+11:13:38  [INFO]  Evaluation already done — skipping ...
+11:13:47  [INFO]  Launching cross-dataset experiment ...
+11:13:47  [INFO]  
+╔══════════════════════════════════════════════════════════╗
+11:13:47  [INFO]  ║   RESEARCH EXTENSION PIPELINE                           ║
+11:13:47  [INFO]  ╚══════════════════════════════════════════════════════════╝
+11:13:47  [INFO]  HateXplain loaded -> 15,355 rows (toxic=9,123, clean=6,232)  [TEST-ONLY]
+11:13:47  [INFO]  OLID loaded -> 2,585 rows (offensive=864, clean=1,721)  [TEST-ONLY]
+11:13:47  [INFO]  
+============================================================
+11:13:47  [INFO]    CROSS-DATASET GENERALISATION EXPERIMENT  (all 6 models, single seed)
+11:13:47  [INFO]  ============================================================
+11:13:47  [INFO]  
+[1/6] Training DistilBERT-only baseline ...
+11:13:53  [INFO]    Loading saved checkpoint for DistilBERT-only ...
+11:13:53  [INFO]    [elapsed] after 'DistilBERT-only': 3.02h since run start
+11:13:53  [INFO]  
+[2/6] Training HateBERT-only baseline ...
+11:14:01  [INFO]    Loading saved checkpoint for HateBERT-only ...
+11:14:02  [INFO]    [elapsed] after 'HateBERT-only': 3.02h since run start
+11:14:02  [INFO]  
+[3/6] Training DistilBERT+LSTM baseline ...
+11:14:03  [INFO]    Loading saved checkpoint for DistilBERT+LSTM ...
+11:14:04  [INFO]    [elapsed] after 'DistilBERT+LSTM': 3.02h since run start
+11:14:04  [INFO]  
+[4/6] Training DistilBERT+BiLSTM baseline ...
+11:14:06  [INFO]    Loading saved checkpoint for DistilBERT+BiLSTM ...
+11:14:06  [INFO]    [elapsed] after 'DistilBERT+BiLSTM': 3.02h since run start
+11:14:06  [INFO]  
+[5/6] Training HateBERT+LSTM baseline ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+11:14:13  [INFO]    Loading saved checkpoint for HateBERT+LSTM ...
+11:14:14  [INFO]    [elapsed] after 'HateBERT+LSTM': 3.02h since run start
+11:14:14  [INFO]  
+[6/6] Preparing HateBERT+BiLSTM (Proposed Model) for binary eval ...
+11:14:14  [INFO]    Eval  DistilBERT-only         on  HateXplain ...
+11:14:46  [INFO]      F1=0.7295  AUC=0.6793  Acc=0.6509
+11:14:46  [INFO]    Eval  HateBERT-only           on  HateXplain ...
+11:15:46  [INFO]      F1=0.7507  AUC=0.7187  Acc=0.6758
+11:15:46  [INFO]    Eval  DistilBERT+LSTM         on  HateXplain ...
+11:16:19  [INFO]      F1=0.7282  AUC=0.6754  Acc=0.6507
+11:16:19  [INFO]    Eval  DistilBERT+BiLSTM       on  HateXplain ...
+11:16:53  [INFO]      F1=0.7295  AUC=0.6760  Acc=0.6522
+11:16:53  [INFO]    Eval  HateBERT+LSTM           on  HateXplain ...
+11:17:54  [INFO]      F1=0.7521  AUC=0.7067  Acc=0.6675
+11:17:54  [INFO]    Eval  HateBERT+BiLSTM (Proposed Model)  on  HateXplain ...
+11:18:56  [INFO]      F1=0.7658  AUC=0.7584  Acc=0.6551
+11:18:56  [INFO]    Eval  DistilBERT-only         on  OLID ...
+11:19:01  [INFO]      F1=0.6591  AUC=0.8316  Acc=0.7691
+11:19:01  [INFO]    Eval  HateBERT-only           on  OLID ...
+11:19:11  [INFO]      F1=0.6678  AUC=0.8231  Acc=0.7826
+11:19:11  [INFO]    Eval  DistilBERT+LSTM         on  OLID ...
+11:19:16  [INFO]      F1=0.6589  AUC=0.8300  Acc=0.7729
+11:19:16  [INFO]    Eval  DistilBERT+BiLSTM       on  OLID ...
+11:19:22  [INFO]      F1=0.6588  AUC=0.8317  Acc=0.7764
+11:19:22  [INFO]    Eval  HateBERT+LSTM           on  OLID ...
+11:19:32  [INFO]      F1=0.6809  AUC=0.8327  Acc=0.7687
+11:19:32  [INFO]    Eval  HateBERT+BiLSTM (Proposed Model)  on  OLID ...
+11:19:42  [INFO]      F1=0.6677  AUC=0.8296  Acc=0.7493
+11:19:42  [INFO]    Eval  DistilBERT-only         on  Jigsaw-test ...
+11:20:12  [INFO]      F1=0.9208  AUC=0.9911  Acc=0.9563
+11:20:12  [INFO]    Eval  HateBERT-only           on  Jigsaw-test ...
+11:21:06  [INFO]      F1=0.9263  AUC=0.9922  Acc=0.9587
+11:21:06  [INFO]    Eval  DistilBERT+LSTM         on  Jigsaw-test ...
+11:21:37  [INFO]      F1=0.9220  AUC=0.9911  Acc=0.9571
+11:21:37  [INFO]    Eval  DistilBERT+BiLSTM       on  Jigsaw-test ...
+11:22:09  [INFO]      F1=0.9226  AUC=0.9911  Acc=0.9575
+11:22:09  [INFO]    Eval  HateBERT+LSTM           on  Jigsaw-test ...
+11:23:04  [INFO]      F1=0.9197  AUC=0.9909  Acc=0.9545
+11:23:04  [INFO]    Eval  HateBERT+BiLSTM (Proposed Model)  on  Jigsaw-test ...
+11:24:00  [INFO]      F1=0.9377  AUC=0.9935  Acc=0.9648
+11:24:00  [INFO]    [elapsed] after 'all baseline evaluation': 3.18h since run start
+11:24:00  [INFO]    Running bootstrap significance test …
+11:26:12  [INFO]    Bootstrap t-test: p=0.0000  (significant ✓)
+11:26:12  [INFO]  Generalisation comparison plot saved → /workspace/Toxic/outputs/generalisation_comparison.png
+11:26:13  [INFO]  Domain-shift heatmap saved → /workspace/Toxic/outputs/domain_shift_heatmap.png
+11:36:08  [INFO]  Confusion matrices saved → /workspace/Toxic/outputs/confusion_matrices.png
+11:36:08  [INFO]  Generalisation results JSON saved → /workspace/Toxic/outputs/generalisation_results.json
+11:36:08  [INFO]  
+Cross-dataset experiment complete. Total elapsed: 3.39h
+11:36:08  [INFO]  
+✓ Research pipeline complete.
+11:36:08  [INFO]  All outputs saved to: /workspace/Toxic/outputs
+11:36:08  [INFO]    baseline_DistilBERT+BiLSTM.pt
+11:36:08  [INFO]    baseline_DistilBERT+LSTM.pt
+11:36:08  [INFO]    baseline_DistilBERT-only.pt
+11:36:08  [INFO]    baseline_HateBERT+LSTM.pt
+11:36:08  [INFO]    baseline_HateBERT-only.pt
+11:36:08  [INFO]    best_hatebert_bilstm.pt
+11:36:08  [INFO]    best_model.pt
+11:36:08  [INFO]    calibrated_thresholds.json
+11:36:08  [INFO]    confusion_matrices.png
+11:36:08  [INFO]    dataset_composition.png
+11:36:08  [INFO]    domain_shift_heatmap.png
+11:36:08  [INFO]    explicit_confusion_matrices.png
+11:36:08  [INFO]    generalisation_comparison.png
+11:36:08  [INFO]    generalisation_results.json
+11:36:08  [INFO]    hatebert_olid_adapted
+11:36:08  [INFO]    implicit_confusion_matrix.png
+11:36:08  [INFO]    label_cooccurrence_heatmap.png
+11:36:08  [INFO]    olid_heldout_test.csv
+11:36:08  [INFO]    per_label_metrics_bar.png
+11:36:08  [INFO]    pipeline_progress.json
+11:36:08  [INFO]    pr_curves.png
+11:36:08  [INFO]    roc_curves.png
+11:36:08  [INFO]    test_results.json
+11:36:08  [INFO]    training_curves.png
+11:36:08  [INFO]    tsne_embeddings.png
+11:36:08  [INFO]    ✓ Stage 'cross_dataset' saved to progress file.
+11:36:08  [INFO]  Launching error analysis ...
+11:36:08  [INFO]  
+╔══════════════════════════════════════════════════════════╗
+11:36:08  [INFO]  ║   RESEARCH EXTENSION PIPELINE                           ║
+11:36:08  [INFO]  ╚══════════════════════════════════════════════════════════╝
+11:36:08  [INFO]  
+════════════════════════════════════════════════════════════
+11:36:08  [INFO]    LIME-DRIVEN ERROR ANALYSIS
+11:36:08  [INFO]  ════════════════════════════════════════════════════════════
+11:36:08  [INFO]  [1/5] Running inference on test set …
+
+──────────────────────────────────────────────────────────────────────
+  LATEX TABLE  (copy directly into paper)
+──────────────────────────────────────────────────────────────────────
+\begin{table}[h]
+\centering
+\caption{Cross-Dataset Generalisation Results (F1 / AUC)}
+\begin{tabular}{lccc}
+\toprule
+Model & HateXplain & OLID & Jigsaw-test \\
+\midrule
+DistilBERT-only & 0.730 / 0.679 & 0.659 / 0.832 & 0.921 / 0.991 \\
+HateBERT-only & 0.751 / 0.719 & 0.668 / 0.823 & 0.926 / 0.992 \\
+HateBERT\texttt{+}BiLSTM (Proposed Model) & 0.766 / 0.758 & 0.668 / 0.830 & 0.938 / 0.994 \\
+DistilBERT\texttt{+}LSTM & 0.728 / 0.675 & 0.659 / 0.830 & 0.922 / 0.991 \\
+DistilBERT\texttt{+}BiLSTM & 0.730 / 0.676 & 0.659 / 0.832 & 0.923 / 0.991 \\
+HateBERT\texttt{+}LSTM & 0.752 / 0.707 & 0.681 / 0.833 & 0.920 / 0.991 \\
+\bottomrule
+\end{tabular}
+\label{tab:generalisation}
+\end{table}
+──────────────────────────────────────────────────────────────────────
+11:37:34  [INFO]  [2/5] Identifying failure cases …
+11:37:34  [INFO]    Total failures: 669  (FP=475, FN=194)
+11:37:34  [INFO]    Subsampled to 150 failures for LIME.
+11:37:34  [INFO]  [3/5] Computing LIME explanations (150 samples, 150 perturbations each) …
+11:38:08  [INFO]    LIME progress: 20/150
+11:38:44  [INFO]    LIME progress: 40/150
+11:39:18  [INFO]    LIME progress: 60/150
+11:39:54  [INFO]    LIME progress: 80/150
+11:40:28  [INFO]    LIME progress: 100/150
+11:41:03  [INFO]    LIME progress: 120/150
+11:41:38  [INFO]    LIME progress: 140/150
+11:41:56  [INFO]  [4/5] Clustering failures into 6 groups …
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+11:41:56  [INFO]    Cluster sizes: C0: 23 | C1: 34 | C2: 35 | C3: 18 | C4: 18 | C5: 22
+11:41:56  [INFO]  [5/5] Generating analysis plots & report …
+11:41:57  [INFO]  Error distribution plot saved → /workspace/Toxic/outputs/error_distribution.png
+11:41:57  [INFO]  Cluster overview saved → /workspace/Toxic/outputs/cluster_overview.png
+11:41:58  [INFO]  Cluster LIME wordmaps saved → /workspace/Toxic/outputs/cluster_lime_wordmaps.png
+11:41:59  [INFO]  Error scatter map saved → /workspace/Toxic/outputs/error_scatter_map.png
+11:41:59  [INFO]  PCA cluster plot saved → /workspace/Toxic/outputs/cluster_pca.png
+11:41:59  [INFO]  Error analysis JSON saved → /workspace/Toxic/outputs/error_analysis.json
+11:41:59  [INFO]  Error analysis complete.
+11:41:59  [INFO]  
+✓ Research pipeline complete.
+11:41:59  [INFO]  All outputs saved to: /workspace/Toxic/outputs
+11:41:59  [INFO]    baseline_DistilBERT+BiLSTM.pt
+11:41:59  [INFO]    baseline_DistilBERT+LSTM.pt
+11:41:59  [INFO]    baseline_DistilBERT-only.pt
+11:41:59  [INFO]    baseline_HateBERT+LSTM.pt
+11:41:59  [INFO]    baseline_HateBERT-only.pt
+11:41:59  [INFO]    best_hatebert_bilstm.pt
+11:41:59  [INFO]    best_model.pt
+11:41:59  [INFO]    calibrated_thresholds.json
+11:41:59  [INFO]    cluster_lime_wordmaps.png
+11:41:59  [INFO]    cluster_overview.png
+11:41:59  [INFO]    cluster_pca.png
+11:41:59  [INFO]    confusion_matrices.png
+11:41:59  [INFO]    dataset_composition.png
+11:41:59  [INFO]    domain_shift_heatmap.png
+11:41:59  [INFO]    error_analysis.json
+11:41:59  [INFO]    error_distribution.png
+11:41:59  [INFO]    error_scatter_map.png
+11:41:59  [INFO]    explicit_confusion_matrices.png
+11:41:59  [INFO]    generalisation_comparison.png
+11:41:59  [INFO]    generalisation_results.json
+11:41:59  [INFO]    hatebert_olid_adapted
+11:41:59  [INFO]    implicit_confusion_matrix.png
+11:41:59  [INFO]    label_cooccurrence_heatmap.png
+11:41:59  [INFO]    olid_heldout_test.csv
+11:41:59  [INFO]    per_label_metrics_bar.png
+11:41:59  [INFO]    pipeline_progress.json
+11:41:59  [INFO]    pr_curves.png
+11:41:59  [INFO]    roc_curves.png
+11:41:59  [INFO]    test_results.json
+11:41:59  [INFO]    training_curves.png
+11:41:59  [INFO]    tsne_embeddings.png
+11:41:59  [INFO]    ✓ Stage 'error_analysis' saved to progress file.
+
+══════════════════════════════════════════════════════════════════════
+  LIME-DRIVEN ERROR ANALYSIS REPORT
+══════════════════════════════════════════════════════════════════════
+
+  Total failures : 150
+  False Positives: 98  (65.3%)
+  False Negatives: 52  (34.7%)
+
+  Cluster   Size     FP     FN    Avg P  Hypothesis
+  -----------------------------------------------------------------
+  C0         23     23      0    0.707  Sarcasm / Irony – toxic words used non-l
+  C1         34      0     34    0.222  Reclaimed Language – in-group use of slu
+  C2         35     35      0    0.844  Implicit Hate – no explicit markers, con
+  C3         18      0     18    0.217  Ambiguous Sentiment – mixed positive/neg
+  C4         18     18      0    0.703  Named-Entity Confusion – person/place na
+  C5         22     22      0    0.621  Short / Truncated Text – insufficient co
+
+  Representative Failure Examples:
+  -----------------------------------------------------------------
+
+  [C0 – FP]
+  Text  : " according to those spi notices : i am the sockmaster, and experienced users, administrators and ch
+  True  : 0  |  P(toxic)=0.699
+  LIME  : 'pigs' (+0.45), 'female' (+0.13), 'bengalis' (+0.10), 'up' (-0.09)
+
+  [C1 – FN]
+  Text  : watch my tone? oh right sorry, i mean i suppose i have to take orders from you. the song was out on 
+  True  : 1  |  P(toxic)=0.218
+  LIME  : 'trash' (+0.13), 'i' (-0.07), 'you' (+0.06), 'll' (-0.05)
+
+  [C2 – FP]
+  Text  : who the heck is ramona anyway????
+  True  : 0  |  P(toxic)=0.844
+  LIME  : 'heck' (+0.57), 'who' (+0.09), 'is' (+0.05), 'the' (+0.04)
+
+  [C3 – FN]
+  Text  : " never going to happen, so you might as well give up on that tidbit, and again, i stand by what i s
+  True  : 1  |  P(toxic)=0.218
+  LIME  : 'jerk' (+0.14), 'to' (-0.11), 'be' (+0.08), 'absolute' (+0.06)
+
+  [C4 – FP]
+  Text  : " i agree, turks are calling these kind of fake articles as " " bullshit " ". i see central asian ge
+  True  : 0  |  P(toxic)=0.708
+  LIME  : 'bullshit' (+0.69), 'agree' (-0.06), 'calling' (-0.06), 'fake' (+0.06)
+
+  [C5 – FP]
+  Text  : she is highly annoying to hear. basically a good way to ruin a trip to the boardwalk.
+  True  : 0  |  P(toxic)=0.609
+  LIME  : 'she' (+0.31), 'annoying' (+0.15), 'boardwalk' (+0.10), 'to' (-0.07)

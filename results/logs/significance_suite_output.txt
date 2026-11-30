@@ -1,0 +1,19 @@
+==========================================================================================
+  FULL SIGNIFICANCE SUITE: proposed model vs. every baseline
+==========================================================================================
+  Baseline                         Metric               Diff    p-value  Sig?
+  --------------------------------------------------------------------------------
+  DistilBERT-only                  expl_macro_f1     +0.0272     0.0000  significant
+  DistilBERT-only                  impl_f1           +0.0015     0.1225  n.s.
+  HateBERT-only                    expl_macro_f1     +0.0042     0.0000  significant
+  HateBERT-only                    impl_f1           -0.0000     0.4659  n.s.
+  DistilBERT+LSTM                  expl_macro_f1     +0.0335     0.0000  significant
+  DistilBERT+LSTM                  impl_f1           +0.0021     0.0369  significant
+  DistilBERT+BiLSTM                expl_macro_f1     +0.0302     0.0000  significant
+  DistilBERT+BiLSTM                impl_f1           +0.0010     0.1823  n.s.
+  HateBERT+LSTM                    expl_macro_f1     +0.0175     0.0000  significant
+  HateBERT+LSTM                    impl_f1           +0.0005     0.3619  n.s.
+  --------------------------------------------------------------------------------
+
+  Saved -> /workspace/Toxic/outputs/significance_results.json
+  LaTeX table -> /workspace/Toxic/outputs/significance_table.tex

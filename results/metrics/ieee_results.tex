@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Main results: mean $\pm$ std over 3 seeds.}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Model & Expl-F1$\uparrow$ & Expl-AUC$\uparrow$ & Expl-Hamm$\downarrow$ & Impl-F1$\uparrow$ & Impl-AUC$\uparrow$ \\
+\midrule
+DistilBERT-only & 0.845$\pm$0.001 & 0.989$\pm$0.000 & 0.037$\pm$0.000 & 0.979$\pm$0.002 & 0.995$\pm$0.000 \\
+HateBERT-only & 0.868$\pm$0.001 & 0.991$\pm$0.000 & 0.033$\pm$0.000 & 0.981$\pm$0.001 & 0.997$\pm$0.000 \\
+HateBERT+BiLSTM (Proposed Model) & 0.873$\pm$0.000 & 0.992$\pm$0.000 & 0.032$\pm$0.000 & 0.981$\pm$0.002 & 0.997$\pm$0.000 \\
+DistilBERT+LSTM & 0.839$\pm$0.002 & 0.988$\pm$0.000 & 0.039$\pm$0.000 & 0.979$\pm$0.001 & 0.996$\pm$0.000 \\
+DistilBERT+BiLSTM & 0.842$\pm$0.001 & 0.989$\pm$0.000 & 0.038$\pm$0.000 & 0.980$\pm$0.001 & 0.996$\pm$0.000 \\
+HateBERT+LSTM & 0.855$\pm$0.001 & 0.990$\pm$0.000 & 0.036$\pm$0.000 & 0.980$\pm$0.001 & 0.996$\pm$0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

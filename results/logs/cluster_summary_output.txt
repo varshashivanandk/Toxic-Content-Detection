@@ -1,0 +1,19 @@
+| Cluster | Hypothesis | Size | % of Failures | FP/FN | Avg P(toxic) | Avg Len | Recommendation |
+|---|---|---|---|---|---|---|---|
+| C0 | Sarcasm / Irony | 23 | 15.3% | 23/0 | 0.707 | 102 | incorporate a sarcasm/irony-aware auxiliary signal (e.g. contrastive sentiment-vs-lexical-polarity feature) to reduce false positives on figurative toxic-word usage. |
+| C1 | Reclaimed Language | 34 | 22.7% | 0/34 | 0.222 | 27 | add reclaimed-language / in-group-usage detection (e.g. speaker-identity or context features) to reduce false negatives on slurs used non-hatefully. |
+| C2 | Implicit Hate | 35 | 23.3% | 35/0 | 0.844 | 21 | expand implicit-hate training data with more context-dependent, non-explicit-marker examples; consider a dedicated implicit-hate pretraining pass. |
+| C3 | Ambiguous Sentiment | 18 | 12.0% | 0/18 | 0.217 | 101 | add sentiment-polarity features alongside toxicity features to help the model separate mixed-sentiment non-toxic text from genuine toxicity. |
+| C4 | Named-Entity Confusion | 18 | 12.0% | 18/0 | 0.703 | 56 | add named-entity masking/normalization during preprocessing so the model relies less on surface person/place tokens as toxicity cues. |
+| C5 | Short / Truncated Text | 22 | 14.7% | 22/0 | 0.621 | 20 | apply length-aware calibration or require a minimum-context window before high-confidence predictions on very short/truncated inputs. |
+
+Saved -> /workspace/Toxic/outputs/cluster_summary.md
+Saved -> /workspace/Toxic/outputs/cluster_summary.tex
+
+Per-cluster recommendations for the Discussion / Future Work section:
+  - Sarcasm / Irony: incorporate a sarcasm/irony-aware auxiliary signal (e.g. contrastive sentiment-vs-lexical-polarity feature) to reduce false positives on figurative toxic-word usage.
+  - Reclaimed Language: add reclaimed-language / in-group-usage detection (e.g. speaker-identity or context features) to reduce false negatives on slurs used non-hatefully.
+  - Implicit Hate: expand implicit-hate training data with more context-dependent, non-explicit-marker examples; consider a dedicated implicit-hate pretraining pass.
+  - Ambiguous Sentiment: add sentiment-polarity features alongside toxicity features to help the model separate mixed-sentiment non-toxic text from genuine toxicity.
+  - Named-Entity Confusion: add named-entity masking/normalization during preprocessing so the model relies less on surface person/place tokens as toxicity cues.
+  - Short / Truncated Text: apply length-aware calibration or require a minimum-context window before high-confidence predictions on very short/truncated inputs.

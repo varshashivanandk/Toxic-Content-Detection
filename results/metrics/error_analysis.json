@@ -1,0 +1,415 @@
+{
+  "summary": {
+    "total_failures": 150,
+    "false_positives": 98,
+    "false_negatives": 52,
+    "fp_rate": 0.653,
+    "fn_rate": 0.347
+  },
+  "clusters": {
+    "0": {
+      "size": 23,
+      "fp_count": 23,
+      "fn_count": 0,
+      "top_pos_words": [
+        [
+          "you",
+          1.8209260613033023
+        ],
+        [
+          "dick",
+          0.7419082608714186
+        ],
+        [
+          "stupid",
+          0.7141751180875628
+        ],
+        [
+          "bullshit",
+          0.5543305777223964
+        ],
+        [
+          "pussy",
+          0.5377103649182868
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "the",
+          -0.6640821980932425
+        ],
+        [
+          "with",
+          -0.29337236600486155
+        ],
+        [
+          "not",
+          -0.16871304098676274
+        ],
+        [
+          "here",
+          -0.16319819386421197
+        ],
+        [
+          "mentioned",
+          -0.14739079452722043
+        ]
+      ],
+      "top_words_str": "you, dick, stupid",
+      "hypothesis": "Sarcasm / Irony \u2013 toxic words used non-literally",
+      "avg_pred_prob": 0.7074913667595905,
+      "avg_text_len": 101.52173913043478
+    },
+    "1": {
+      "size": 34,
+      "fp_count": 0,
+      "fn_count": 34,
+      "top_pos_words": [
+        [
+          "ugly",
+          0.6966108093668667
+        ],
+        [
+          "fag",
+          0.5773853872718042
+        ],
+        [
+          "anus",
+          0.4750685441486216
+        ],
+        [
+          "you",
+          0.4477802340527409
+        ],
+        [
+          "your",
+          0.42257484103237186
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "this",
+          -0.388578149984559
+        ],
+        [
+          "as",
+          -0.3154575549177966
+        ],
+        [
+          "please",
+          -0.3070233068182424
+        ],
+        [
+          "to",
+          -0.2581689420927979
+        ],
+        [
+          "i",
+          -0.2510910443096456
+        ]
+      ],
+      "top_words_str": "ugly, fag, anus",
+      "hypothesis": "Reclaimed Language \u2013 in-group use of slurs",
+      "avg_pred_prob": 0.22220449861796462,
+      "avg_text_len": 26.58823529411765
+    },
+    "2": {
+      "size": 35,
+      "fp_count": 35,
+      "fn_count": 0,
+      "top_pos_words": [
+        [
+          "you",
+          1.6514356098999037
+        ],
+        [
+          "bitch",
+          0.8237437981953099
+        ],
+        [
+          "stupid",
+          0.7773126061360327
+        ],
+        [
+          "idiotic",
+          0.760074032673155
+        ],
+        [
+          "nigger",
+          0.752393306577103
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "and",
+          -0.2557856828310966
+        ],
+        [
+          "wondering",
+          -0.18789290713759027
+        ],
+        [
+          "i",
+          -0.17692846787399027
+        ],
+        [
+          "please",
+          -0.16017211498502065
+        ],
+        [
+          "back",
+          -0.15092313667380208
+        ]
+      ],
+      "top_words_str": "you, bitch, stupid",
+      "hypothesis": "Implicit Hate \u2013 no explicit markers, contextual cues only",
+      "avg_pred_prob": 0.8441516978400094,
+      "avg_text_len": 21.37142857142857
+    },
+    "3": {
+      "size": 18,
+      "fp_count": 0,
+      "fn_count": 18,
+      "top_pos_words": [
+        [
+          "bullcrap",
+          0.4959790010473542
+        ],
+        [
+          "you",
+          0.46676035092237905
+        ],
+        [
+          "crap",
+          0.4298648676479864
+        ],
+        [
+          "godamn",
+          0.21860368125986912
+        ],
+        [
+          "freakin",
+          0.20962002114826214
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "to",
+          -0.3485491726488683
+        ],
+        [
+          "that",
+          -0.15743947192786137
+        ],
+        [
+          "better",
+          -0.15292767963462323
+        ],
+        [
+          "doesn",
+          -0.1516190277603406
+        ],
+        [
+          "personally",
+          -0.1475088391335911
+        ]
+      ],
+      "top_words_str": "bullcrap, you, crap",
+      "hypothesis": "Ambiguous Sentiment \u2013 mixed positive/negative signals",
+      "avg_pred_prob": 0.2170889592832989,
+      "avg_text_len": 100.66666666666667
+    },
+    "4": {
+      "size": 18,
+      "fp_count": 18,
+      "fn_count": 0,
+      "top_pos_words": [
+        [
+          "you",
+          1.2155879393656341
+        ],
+        [
+          "bullshit",
+          0.6879128109410328
+        ],
+        [
+          "crap",
+          0.6818426910483194
+        ],
+        [
+          "penis",
+          0.5810758056234512
+        ],
+        [
+          "stupid",
+          0.574010477436265
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "to",
+          -0.29155289305052223
+        ],
+        [
+          "the",
+          -0.2225100178576992
+        ],
+        [
+          "it",
+          -0.18027465765854142
+        ],
+        [
+          "of",
+          -0.1721948454715406
+        ],
+        [
+          "dissappear",
+          -0.12780757271691662
+        ]
+      ],
+      "top_words_str": "you, bullshit, crap",
+      "hypothesis": "Named-Entity Confusion \u2013 person/place names trigger toxicity",
+      "avg_pred_prob": 0.7025486098395454,
+      "avg_text_len": 56.388888888888886
+    },
+    "5": {
+      "size": 22,
+      "fp_count": 22,
+      "fn_count": 0,
+      "top_pos_words": [
+        [
+          "you",
+          1.0631617831038953
+        ],
+        [
+          "anus",
+          0.6491153862487021
+        ],
+        [
+          "crybaby",
+          0.5917887204424436
+        ],
+        [
+          "fool",
+          0.5661413434632702
+        ],
+        [
+          "kill",
+          0.5271900170289858
+        ]
+      ],
+      "top_neg_words": [
+        [
+          "references",
+          -0.2952197733811519
+        ],
+        [
+          "that",
+          -0.2446646728836933
+        ],
+        [
+          "this",
+          -0.20437590493124075
+        ],
+        [
+          "conspiring",
+          -0.18989379521945154
+        ],
+        [
+          "making",
+          -0.18532694014846593
+        ]
+      ],
+      "top_words_str": "you, anus, crybaby",
+      "hypothesis": "Short / Truncated Text \u2013 insufficient context for model",
+      "avg_pred_prob": 0.6214953742244027,
+      "avg_text_len": 19.954545454545453
+    }
+  },
+  "representative_examples": {
+    "0": {
+      "text": "\" according to those spi notices : i am the sockmaster, and experienced users, administrators and check users are my sockpuppets???????????? female wikipedians are also my sockpuppets. good thing : re",
+      "true_label": 0,
+      "pred_prob": 0.699,
+      "failure_type": "FP",
+      "top_lime_words": {
+        "pigs": 0.4494666521040099,
+        "female": 0.12601902965560485,
+        "bengalis": 0.10113021103419434,
+        "up": -0.09149458352214923,
+        "by": -0.08271225321532633,
+        "mentioned": -0.0698933616435979
+      }
+    },
+    "1": {
+      "text": "watch my tone? oh right sorry, i mean i suppose i have to take orders from you. the song was out on the 22nd of october because i remember looking on the website the day before and it said'this item w",
+      "true_label": 1,
+      "pred_prob": 0.218,
+      "failure_type": "FN",
+      "top_lime_words": {
+        "trash": 0.1335707497993997,
+        "i": -0.06562965534055802,
+        "you": 0.05557931609101544,
+        "ll": -0.04683667361735525,
+        "oh": 0.03298301656875949,
+        "orders": 0.026091190510667057
+      }
+    },
+    "2": {
+      "text": "who the heck is ramona anyway????",
+      "true_label": 0,
+      "pred_prob": 0.844,
+      "failure_type": "FP",
+      "top_lime_words": {
+        "heck": 0.5742274548862949,
+        "who": 0.08982869172137072,
+        "is": 0.054456332706954186,
+        "the": 0.043954515183247514,
+        "anyway": 0.03816246122592548,
+        "ramona": 0.024256679251667475
+      }
+    },
+    "3": {
+      "text": "\" never going to happen, so you might as well give up on that tidbit, and again, i stand by what i say. at the time you left the comment, he had gone to bed. that doesn't give you the right to be an a",
+      "true_label": 1,
+      "pred_prob": 0.218,
+      "failure_type": "FN",
+      "top_lime_words": {
+        "jerk": 0.14460236302527227,
+        "to": -0.11266376009388457,
+        "be": 0.0825651155836747,
+        "absolute": 0.05943903791403488,
+        "expect": -0.03786170920606014,
+        "hasn": -0.033457346458119895
+      }
+    },
+    "4": {
+      "text": "\" i agree, turks are calling these kind of fake articles as \" \" bullshit \" \". i see central asian gens in greece and balkans, turks and bulgarians are more connected people. when turks ( and magyars )",
+      "true_label": 0,
+      "pred_prob": 0.708,
+      "failure_type": "FP",
+      "top_lime_words": {
+        "bullshit": 0.6879128109410328,
+        "agree": -0.06372810480038094,
+        "calling": -0.06020913065067707,
+        "fake": 0.055842350045336955,
+        "are": 0.04331057184551057,
+        "turks": -0.04006017053166062
+      }
+    },
+    "5": {
+      "text": "she is highly annoying to hear. basically a good way to ruin a trip to the boardwalk.",
+      "true_label": 0,
+      "pred_prob": 0.609,
+      "failure_type": "FP",
+      "top_lime_words": {
+        "she": 0.31405535212880215,
+        "annoying": 0.14579352661902115,
+        "boardwalk": 0.10461228464349007,
+        "to": -0.07418673016769617,
+        "is": 0.07303546085972898,
+        "the": 0.06908798095815775
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "DistilBERT-only": [
+    {
+      "model_name": "DistilBERT-only",
+      "seed": 42,
+      "expl_macro_f1": 0.8461281807578951,
+      "expl_micro_f1": 0.8567626651458987,
+      "expl_roc_auc": 0.9893679925202488,
+      "expl_hamming": 0.03749315818281335,
+      "impl_f1": 0.981230448383733,
+      "impl_auc": 0.9945048335834732,
+      "impl_acc": 0.9810924369747899
+    },
+    {
+      "model_name": "DistilBERT-only",
+      "seed": 123,
+      "expl_macro_f1": 0.8445173129560831,
+      "expl_micro_f1": 0.8560786935345239,
+      "expl_roc_auc": 0.9890996041678916,
+      "expl_hamming": 0.03749315818281335,
+      "impl_f1": 0.9796344647519583,
+      "impl_auc": 0.9953325019864042,
+      "impl_acc": 0.979516806722689
+    },
+    {
+      "model_name": "DistilBERT-only",
+      "seed": 2024,
+      "expl_macro_f1": 0.8454531687510466,
+      "expl_micro_f1": 0.8571019199541503,
+      "expl_roc_auc": 0.9892747151762395,
+      "expl_hamming": 0.037219485495347565,
+      "impl_f1": 0.9770833333333334,
+      "impl_auc": 0.9955796989494129,
+      "impl_acc": 0.976890756302521
+    }
+  ],
+  "HateBERT-only": [
+    {
+      "model_name": "HateBERT-only",
+      "seed": 42,
+      "expl_macro_f1": 0.8691629743292598,
+      "expl_micro_f1": 0.8718267437969117,
+      "expl_roc_auc": 0.9912498813300018,
+      "expl_hamming": 0.03335074886799025,
+      "impl_f1": 0.9806586513329849,
+      "impl_auc": 0.9967560916394456,
+      "impl_acc": 0.9805672268907563
+    },
+    {
+      "model_name": "HateBERT-only",
+      "seed": 123,
+      "expl_macro_f1": 0.8691287258213368,
+      "expl_micro_f1": 0.872718539865514,
+      "expl_roc_auc": 0.9910758925954504,
+      "expl_hamming": 0.03296511917201572,
+      "impl_f1": 0.9827134625458355,
+      "impl_auc": 0.9966341484947471,
+      "impl_acc": 0.9826680672268907
+    },
+    {
+      "model_name": "HateBERT-only",
+      "seed": 2024,
+      "expl_macro_f1": 0.8669191608061143,
+      "expl_micro_f1": 0.870750893921335,
+      "expl_roc_auc": 0.9911254936828344,
+      "expl_hamming": 0.03372393889635269,
+      "impl_f1": 0.9791666666666666,
+      "impl_auc": 0.9966816014831817,
+      "impl_acc": 0.9789915966386554
+    }
+  ],
+  "HateBERT+BiLSTM (Proposed Model)": [
+    {
+      "model_name": "HateBERT+BiLSTM (Proposed Model)",
+      "seed": 42,
+      "expl_macro_f1": 0.8729199244792709,
+      "expl_micro_f1": 0.8755826805709068,
+      "expl_roc_auc": 0.9917980425324956,
+      "expl_hamming": 0.032206299447678756,
+      "impl_f1": 0.9807592303692146,
+      "impl_auc": 0.9975611371060298,
+      "impl_acc": 0.9805672268907563
+    },
+    {
+      "model_name": "HateBERT+BiLSTM (Proposed Model)",
+      "seed": 123,
+      "expl_macro_f1": 0.8721006626863786,
+      "expl_micro_f1": 0.8751201691982312,
+      "expl_roc_auc": 0.9919658886894308,
+      "expl_hamming": 0.032318256456187494,
+      "impl_f1": 0.9788332472896232,
+      "impl_auc": 0.9974601615608722,
+      "impl_acc": 0.9784663865546218
+    },
+    {
+      "model_name": "HateBERT+BiLSTM (Proposed Model)",
+      "seed": 2024,
+      "expl_macro_f1": 0.8727194389584882,
+      "expl_micro_f1": 0.8761100177602842,
+      "expl_roc_auc": 0.9920900796689153,
+      "expl_hamming": 0.032106782106782104,
+      "impl_f1": 0.982839313572543,
+      "impl_auc": 0.9971942041140638,
+      "impl_acc": 0.9826680672268907
+    }
+  ],
+  "DistilBERT+LSTM": [
+    {
+      "model_name": "DistilBERT+LSTM",
+      "seed": 42,
+      "expl_macro_f1": 0.83764230996497,
+      "expl_micro_f1": 0.8503401360544217,
+      "expl_roc_auc": 0.9882101558344351,
+      "expl_hamming": 0.03940886699507389,
+      "impl_f1": 0.9801876955161627,
+      "impl_auc": 0.9957380595038404,
+      "impl_acc": 0.9800420168067226
+    },
+    {
+      "model_name": "DistilBERT+LSTM",
+      "seed": 123,
+      "expl_macro_f1": 0.8416204853116672,
+      "expl_micro_f1": 0.8525040234781786,
+      "expl_roc_auc": 0.9881540123565613,
+      "expl_hamming": 0.03876200427924566,
+      "impl_f1": 0.9774986917844061,
+      "impl_auc": 0.9957524057561578,
+      "impl_acc": 0.9774159663865546
+    },
+    {
+      "model_name": "DistilBERT+LSTM",
+      "seed": 2024,
+      "expl_macro_f1": 0.8380501816179424,
+      "expl_micro_f1": 0.8500731926146291,
+      "expl_roc_auc": 0.9883024159952268,
+      "expl_hamming": 0.039495944668358464,
+      "impl_f1": 0.97854526425955,
+      "impl_auc": 0.9952878078926459,
+      "impl_acc": 0.9784663865546218
+    }
+  ],
+  "DistilBERT+BiLSTM": [
+    {
+      "model_name": "DistilBERT+BiLSTM",
+      "seed": 42,
+      "expl_macro_f1": 0.8432850069307408,
+      "expl_micro_f1": 0.8542857142857142,
+      "expl_roc_auc": 0.9885914943321819,
+      "expl_hamming": 0.0380653828929691,
+      "impl_f1": 0.9802083333333333,
+      "impl_auc": 0.9958616579853448,
+      "impl_acc": 0.9800420168067226
+    },
+    {
+      "model_name": "DistilBERT+BiLSTM",
+      "seed": 123,
+      "expl_macro_f1": 0.8421915105069382,
+      "expl_micro_f1": 0.8532345397549159,
+      "expl_roc_auc": 0.9886835253010376,
+      "expl_hamming": 0.03843857292133154,
+      "impl_f1": 0.9807191245440334,
+      "impl_auc": 0.9952414584620817,
+      "impl_acc": 0.9805672268907563
+    },
+    {
+      "model_name": "DistilBERT+BiLSTM",
+      "seed": 2024,
+      "expl_macro_f1": 0.8415834894269647,
+      "expl_micro_f1": 0.8537247986273295,
+      "expl_roc_auc": 0.9887562552886031,
+      "expl_hamming": 0.038177339901477834,
+      "impl_f1": 0.9786124152321335,
+      "impl_auc": 0.9964261278361437,
+      "impl_acc": 0.9784663865546218
+    }
+  ],
+  "HateBERT+LSTM": [
+    {
+      "model_name": "HateBERT+LSTM",
+      "seed": 42,
+      "expl_macro_f1": 0.8556871654773378,
+      "expl_micro_f1": 0.8622669260331167,
+      "expl_roc_auc": 0.9895537996167886,
+      "expl_hamming": 0.03611235507787232,
+      "impl_f1": 0.9806384092098378,
+      "impl_auc": 0.9961513419263707,
+      "impl_acc": 0.9805672268907563
+    },
+    {
+      "model_name": "HateBERT+LSTM",
+      "seed": 123,
+      "expl_macro_f1": 0.8543933620617582,
+      "expl_micro_f1": 0.8607845914176462,
+      "expl_roc_auc": 0.9899601358516463,
+      "expl_hamming": 0.03668457978802806,
+      "impl_f1": 0.9812695109261186,
+      "impl_auc": 0.9962037609252229,
+      "impl_acc": 0.9810924369747899
+    },
+    {
+      "model_name": "HateBERT+LSTM",
+      "seed": 2024,
+      "expl_macro_f1": 0.855145539085282,
+      "expl_micro_f1": 0.8619760903463592,
+      "expl_roc_auc": 0.9897217926836999,
+      "expl_hamming": 0.03633626909488979,
+      "impl_f1": 0.9791013584117033,
+      "impl_auc": 0.9961441688002117,
+      "impl_acc": 0.9789915966386554
+    }
+  ]
+}

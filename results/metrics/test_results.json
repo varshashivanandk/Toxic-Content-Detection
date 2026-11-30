@@ -1,0 +1,15 @@
+{
+  "explicit": {
+    "macro_f1": 0.8002560638849769,
+    "micro_f1": 0.8269945161860959,
+    "weighted_f1": 0.8343363106102902,
+    "roc_auc": 0.9897914589212299,
+    "hamming": 0.04866397969846246
+  },
+  "implicit": {
+    "f1": 0.9807391983342009,
+    "roc_auc": 0.996691533504017,
+    "acc": 0.9805672268907563,
+    "report": "               precision    recall  f1-score   support\n\n     non-hate       0.98      0.98      0.98       940\nimplicit_hate       0.98      0.98      0.98       964\n\n     accuracy                           0.98      1904\n    macro avg       0.98      0.98      0.98      1904\n weighted avg       0.98      0.98      0.98      1904\n"
+  }
+}

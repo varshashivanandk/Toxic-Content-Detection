@@ -1,0 +1,254 @@
+11:41:59  [INFO]  Loading datasets for the multi-seed, multi-model comparison ...
+MultiSeedRunner.run() patched (FIX 3).
+11:42:02  [INFO]  Jigsaw loaded -> 89,314 rows
+11:42:02  [INFO]    [balance] jigsaw: 89,314 -> 89,314 rows after balancing
+11:42:02  [INFO]      toxic           pos= 23275  neg:pos=2.8:1
+11:42:02  [INFO]      severe_toxic    pos=  5962  neg:pos=14.0:1
+11:42:02  [INFO]      obscene         pos= 15015  neg:pos=4.9:1
+11:42:02  [INFO]      threat          pos=  3270  neg:pos=26.3:1
+11:42:02  [INFO]      insult          pos= 14436  neg:pos=5.2:1
+11:42:02  [INFO]      identity_hate   pos=  5316  neg:pos=15.8:1
+11:42:02  [INFO]  IHC loaded -> 12,690 rows (real_hate=6345, non_hate=6345, source=jigsaw_clean)
+11:42:02  [INFO]  SBIC loaded -> 34,459 rows (toxic=17,137, clean=17,322)
+11:42:02  [INFO]    Models: 6   Total runs (from SEED_PLAN): 18
+11:42:02  [INFO]  
+================================================================
+11:42:02  [INFO]    MULTI-SEED EXPERIMENT
+11:42:02  [INFO]    Models: 6   Seeds: 3   Total runs: 18
+11:42:02  [INFO]  ================================================================
+11:42:02  [INFO]    No saved progress found — starting fresh.
+11:42:02  [INFO]  
+[Model] DistilBERT-only  (seeds: [42, 123, 2024])
+11:42:02  [INFO]    Seed 42 ...
+  [path] jigsaw_path -> /workspace/Toxic/Data/jigsaw_balanced.csv
+  [path] ihc_path -> /workspace/Toxic/Data/implicit_hate_preprocessed.csv
+  [path] sbic_path -> /workspace/Toxic/Data/SBIC_preprocessed.csv
+  [path] hatexplain_path -> /workspace/Toxic/Data/hatexplain_preprocessed.csv
+  [path] olid_path -> /workspace/Toxic/Data/olid_preprocessed.csv
+11:45:24  [INFO]  Epoch 1/3  [195s]  tr_loss=0.2893  va_loss=0.1340  expl_F1=0.8155  impl_F1=0.9799
+11:45:25  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8812)
+11:48:39  [INFO]  Epoch 2/3  [194s]  tr_loss=0.1305  va_loss=0.1231  expl_F1=0.8283  impl_F1=0.9817
+11:48:39  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8896)
+11:51:54  [INFO]  Epoch 3/3  [195s]  tr_loss=0.0955  va_loss=0.1174  expl_F1=0.8524  impl_F1=0.9846
+11:51:54  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9053)
+11:52:40  [INFO]      [1/18]  expl_F1=0.8461  impl_F1=0.9812  AUC=0.9894
+11:52:40  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+11:52:40  [INFO]    Seed 123 ...
+11:56:01  [INFO]  Epoch 1/3  [197s]  tr_loss=0.2965  va_loss=0.1366  expl_F1=0.7915  impl_F1=0.9831
+11:56:02  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8682)
+11:59:19  [INFO]  Epoch 2/3  [197s]  tr_loss=0.1280  va_loss=0.1229  expl_F1=0.8409  impl_F1=0.9830
+11:59:19  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8977)
+12:02:36  [INFO]  Epoch 3/3  [197s]  tr_loss=0.0976  va_loss=0.1182  expl_F1=0.8517  impl_F1=0.9846
+12:02:37  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9048)
+12:03:22  [INFO]      [2/18]  expl_F1=0.8445  impl_F1=0.9796  AUC=0.9891
+12:03:22  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+12:03:22  [INFO]    Seed 2024 ...
+12:06:42  [INFO]  Epoch 1/3  [195s]  tr_loss=0.2968  va_loss=0.1339  expl_F1=0.8099  impl_F1=0.9800
+12:06:42  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8779)
+12:09:58  [INFO]  Epoch 2/3  [195s]  tr_loss=0.1314  va_loss=0.1198  expl_F1=0.8372  impl_F1=0.9861
+12:09:58  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8968)
+12:13:13  [INFO]  Epoch 3/3  [195s]  tr_loss=0.0978  va_loss=0.1164  expl_F1=0.8534  impl_F1=0.9853
+12:13:14  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9062)
+12:13:59  [INFO]      [3/18]  expl_F1=0.8455  impl_F1=0.9771  AUC=0.9893
+12:13:59  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+12:13:59  [INFO]  
+[Model] HateBERT-only  (seeds: [42, 123, 2024])
+12:13:59  [INFO]    Seed 42 ...
+12:20:07  [INFO]  Epoch 1/3  [359s]  tr_loss=0.2908  va_loss=0.1247  expl_F1=0.8230  impl_F1=0.9776
+12:20:08  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8848)
+12:26:06  [INFO]  Epoch 2/3  [359s]  tr_loss=0.1086  va_loss=0.1172  expl_F1=0.8515  impl_F1=0.9815
+12:26:07  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9035)
+12:32:06  [INFO]  Epoch 3/3  [359s]  tr_loss=0.0715  va_loss=0.1140  expl_F1=0.8790  impl_F1=0.9822
+12:32:07  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9203)
+12:33:30  [INFO]      [4/18]  expl_F1=0.8692  impl_F1=0.9807  AUC=0.9912
+12:33:30  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+12:33:31  [INFO]    Seed 123 ...
+12:39:40  [INFO]  Epoch 1/3  [360s]  tr_loss=0.2973  va_loss=0.1262  expl_F1=0.8076  impl_F1=0.9816
+12:39:41  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8772)
+12:45:39  [INFO]  Epoch 2/3  [358s]  tr_loss=0.1129  va_loss=0.1153  expl_F1=0.8629  impl_F1=0.9806
+12:45:40  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9100)
+12:51:37  [INFO]  Epoch 3/3  [357s]  tr_loss=0.0755  va_loss=0.1125  expl_F1=0.8794  impl_F1=0.9830
+12:51:39  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9209)
+12:53:02  [INFO]      [5/18]  expl_F1=0.8691  impl_F1=0.9827  AUC=0.9911
+12:53:02  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+12:53:02  [INFO]    Seed 2024 ...
+12:59:08  [INFO]  Epoch 1/3  [358s]  tr_loss=0.2984  va_loss=0.1247  expl_F1=0.8280  impl_F1=0.9784
+12:59:09  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8881)
+13:05:08  [INFO]  Epoch 2/3  [359s]  tr_loss=0.1150  va_loss=0.1144  expl_F1=0.8670  impl_F1=0.9798
+13:05:09  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9121)
+13:11:08  [INFO]  Epoch 3/3  [359s]  tr_loss=0.0741  va_loss=0.1133  expl_F1=0.8781  impl_F1=0.9806
+13:11:09  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9191)
+13:12:32  [INFO]      [6/18]  expl_F1=0.8669  impl_F1=0.9792  AUC=0.9911
+13:12:32  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+13:12:32  [INFO]  
+[Model] HateBERT+BiLSTM (Proposed Model)  (seeds: [42, 123, 2024])
+13:12:32  [INFO]    Seed 42 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+13:19:22  [INFO]  Epoch 1/3  [401s]  tr_loss=0.2737  va_loss=0.1232  expl_F1=0.8272  impl_F1=0.9823
+13:19:23  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8893)
+13:26:04  [INFO]  Epoch 2/3  [401s]  tr_loss=0.1128  va_loss=0.1113  expl_F1=0.8725  impl_F1=0.9831
+13:26:05  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9167)
+13:32:46  [INFO]  Epoch 3/3  [401s]  tr_loss=0.0777  va_loss=0.1101  expl_F1=0.8857  impl_F1=0.9830
+13:32:48  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9246)
+13:34:14  [INFO]      [7/18]  expl_F1=0.8729  impl_F1=0.9808  AUC=0.9918
+13:34:14  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+13:34:14  [INFO]    Seed 123 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+13:41:05  [INFO]  Epoch 1/3  [402s]  tr_loss=0.2828  va_loss=0.1209  expl_F1=0.8385  impl_F1=0.9800
+13:41:06  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8951)
+13:47:48  [INFO]  Epoch 2/3  [402s]  tr_loss=0.1135  va_loss=0.1119  expl_F1=0.8705  impl_F1=0.9807
+13:47:49  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9145)
+13:54:30  [INFO]  Epoch 3/3  [401s]  tr_loss=0.0742  va_loss=0.1085  expl_F1=0.8827  impl_F1=0.9800
+13:54:31  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9216)
+13:55:56  [INFO]      [8/18]  expl_F1=0.8721  impl_F1=0.9788  AUC=0.9920
+13:55:56  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+13:55:57  [INFO]    Seed 2024 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+14:02:45  [INFO]  Epoch 1/3  [401s]  tr_loss=0.2735  va_loss=0.1229  expl_F1=0.8409  impl_F1=0.9784
+14:02:46  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8959)
+14:09:27  [INFO]  Epoch 2/3  [401s]  tr_loss=0.1152  va_loss=0.1134  expl_F1=0.8692  impl_F1=0.9823
+14:09:28  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9144)
+14:16:10  [INFO]  Epoch 3/3  [401s]  tr_loss=0.0727  va_loss=0.1125  expl_F1=0.8831  impl_F1=0.9807
+14:16:10  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9221)
+14:17:37  [INFO]      [9/18]  expl_F1=0.8727  impl_F1=0.9828  AUC=0.9921
+14:17:37  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+14:17:37  [INFO]  
+[Model] DistilBERT+LSTM  (seeds: [42, 123, 2024])
+14:17:37  [INFO]    Seed 42 ...
+14:21:27  [INFO]  Epoch 1/3  [224s]  tr_loss=0.3331  va_loss=0.1422  expl_F1=0.7793  impl_F1=0.9735
+14:21:27  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8570)
+14:25:11  [INFO]  Epoch 2/3  [224s]  tr_loss=0.1378  va_loss=0.1264  expl_F1=0.8333  impl_F1=0.9830
+14:25:11  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8932)
+14:28:55  [INFO]  Epoch 3/3  [224s]  tr_loss=0.1071  va_loss=0.1209  expl_F1=0.8443  impl_F1=0.9822
+14:28:56  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8995)
+14:29:43  [INFO]      [10/18]  expl_F1=0.8376  impl_F1=0.9802  AUC=0.9882
+14:29:43  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+14:29:43  [INFO]    Seed 123 ...
+14:33:32  [INFO]  Epoch 1/3  [222s]  tr_loss=0.3301  va_loss=0.1379  expl_F1=0.7976  impl_F1=0.9775
+14:33:32  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8696)
+14:37:15  [INFO]  Epoch 2/3  [223s]  tr_loss=0.1409  va_loss=0.1244  expl_F1=0.8294  impl_F1=0.9853
+14:37:16  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8918)
+14:40:58  [INFO]  Epoch 3/3  [222s]  tr_loss=0.1030  va_loss=0.1225  expl_F1=0.8469  impl_F1=0.9830
+14:40:59  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9013)
+14:41:46  [INFO]      [11/18]  expl_F1=0.8416  impl_F1=0.9775  AUC=0.9882
+14:41:46  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+14:41:46  [INFO]    Seed 2024 ...
+14:45:33  [INFO]  Epoch 1/3  [223s]  tr_loss=0.3223  va_loss=0.1405  expl_F1=0.8034  impl_F1=0.9774
+14:45:33  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8730)
+14:49:18  [INFO]  Epoch 2/3  [225s]  tr_loss=0.1371  va_loss=0.1257  expl_F1=0.8346  impl_F1=0.9853
+14:49:18  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8949)
+14:53:03  [INFO]  Epoch 3/3  [225s]  tr_loss=0.1014  va_loss=0.1214  expl_F1=0.8481  impl_F1=0.9837
+14:53:04  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9024)
+14:53:51  [INFO]      [12/18]  expl_F1=0.8381  impl_F1=0.9785  AUC=0.9883
+14:53:51  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+14:53:51  [INFO]  
+[Model] DistilBERT+BiLSTM  (seeds: [42, 123, 2024])
+14:53:51  [INFO]    Seed 42 ...
+14:57:55  [INFO]  Epoch 1/3  [240s]  tr_loss=0.3129  va_loss=0.1371  expl_F1=0.8088  impl_F1=0.9746
+14:57:55  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8751)
+15:01:55  [INFO]  Epoch 2/3  [240s]  tr_loss=0.1340  va_loss=0.1245  expl_F1=0.8274  impl_F1=0.9808
+15:01:56  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8887)
+15:05:55  [INFO]  Epoch 3/3  [239s]  tr_loss=0.0996  va_loss=0.1189  expl_F1=0.8495  impl_F1=0.9830
+15:05:56  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9029)
+15:06:44  [INFO]      [13/18]  expl_F1=0.8433  impl_F1=0.9802  AUC=0.9886
+15:06:44  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+15:06:44  [INFO]    Seed 123 ...
+15:10:51  [INFO]  Epoch 1/3  [243s]  tr_loss=0.3075  va_loss=0.1346  expl_F1=0.8032  impl_F1=0.9740
+15:10:52  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8715)
+15:14:54  [INFO]  Epoch 2/3  [243s]  tr_loss=0.1383  va_loss=0.1231  expl_F1=0.8365  impl_F1=0.9823
+15:14:55  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8948)
+15:18:57  [INFO]  Epoch 3/3  [242s]  tr_loss=0.1021  va_loss=0.1195  expl_F1=0.8530  impl_F1=0.9830
+15:18:58  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9050)
+15:19:46  [INFO]      [14/18]  expl_F1=0.8422  impl_F1=0.9807  AUC=0.9887
+15:19:46  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+15:19:46  [INFO]    Seed 2024 ...
+15:23:52  [INFO]  Epoch 1/3  [240s]  tr_loss=0.3148  va_loss=0.1396  expl_F1=0.8017  impl_F1=0.9767
+15:23:53  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8717)
+15:27:53  [INFO]  Epoch 2/3  [240s]  tr_loss=0.1372  va_loss=0.1240  expl_F1=0.8371  impl_F1=0.9814
+15:27:53  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8948)
+15:31:53  [INFO]  Epoch 3/3  [240s]  tr_loss=0.0973  va_loss=0.1191  expl_F1=0.8522  impl_F1=0.9838
+15:31:54  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9048)
+15:32:42  [INFO]      [15/18]  expl_F1=0.8416  impl_F1=0.9786  AUC=0.9888
+15:32:42  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+15:32:42  [INFO]  
+[Model] HateBERT+LSTM  (seeds: [42, 123, 2024])
+15:32:42  [INFO]    Seed 42 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+15:39:19  [INFO]  Epoch 1/3  [387s]  tr_loss=0.3304  va_loss=0.1290  expl_F1=0.8150  impl_F1=0.9814
+15:39:20  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8816)
+15:45:48  [INFO]  Epoch 2/3  [388s]  tr_loss=0.1187  va_loss=0.1204  expl_F1=0.8423  impl_F1=0.9807
+15:45:49  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8977)
+15:52:17  [INFO]  Epoch 3/3  [388s]  tr_loss=0.0825  va_loss=0.1188  expl_F1=0.8681  impl_F1=0.9806
+15:52:18  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9131)
+15:53:43  [INFO]      [16/18]  expl_F1=0.8557  impl_F1=0.9806  AUC=0.9896
+15:53:43  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+15:53:44  [INFO]    Seed 123 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+16:00:19  [INFO]  Epoch 1/3  [386s]  tr_loss=0.3210  va_loss=0.1314  expl_F1=0.8153  impl_F1=0.9814
+16:00:20  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8818)
+16:06:47  [INFO]  Epoch 2/3  [387s]  tr_loss=0.1212  va_loss=0.1171  expl_F1=0.8505  impl_F1=0.9822
+16:06:48  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9032)
+16:13:15  [INFO]  Epoch 3/3  [387s]  tr_loss=0.0846  va_loss=0.1165  expl_F1=0.8656  impl_F1=0.9837
+16:13:16  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9128)
+16:14:41  [INFO]      [17/18]  expl_F1=0.8544  impl_F1=0.9813  AUC=0.9900
+16:14:41  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+16:14:41  [INFO]    Seed 2024 ...
+Some weights of BertModel were not initialized from the model checkpoint at /workspace/Toxic/outputs/hatebert_olid_adapted and are newly initialized: ['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+16:21:20  [INFO]  Epoch 1/3  [389s]  tr_loss=0.3168  va_loss=0.1264  expl_F1=0.8189  impl_F1=0.9838
+16:21:21  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.8848)
+16:27:49  [INFO]  Epoch 2/3  [388s]  tr_loss=0.1160  va_loss=0.1188  expl_F1=0.8512  impl_F1=0.9837
+16:27:50  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9042)
+16:34:19  [INFO]  Epoch 3/3  [389s]  tr_loss=0.0812  va_loss=0.1145  expl_F1=0.8657  impl_F1=0.9891
+16:34:20  [INFO]    ↑  Saved best model 'best_model.pt'  (composite F1=0.9151)
+16:35:45  [INFO]      [18/18]  expl_F1=0.8551  impl_F1=0.9791  AUC=0.9897
+16:35:45  [INFO]    Progress saved -> /workspace/Toxic/outputs/multiseed_progress.json
+16:35:45  [INFO]  Raw seed results -> /workspace/Toxic/outputs/seed_results_raw.json
+
+==========================================================================================
+  IEEE RESULTS TABLE  (Proposed: 3 seeds | Baselines: 1 seed)
+==========================================================================================
+  Model                                         Expl-F1          Expl-AUC         Expl-Hamm           Impl-F1          Impl-AUC
+  --------------------------------------------------------------------------------------
+  DistilBERT-only                      0.845+/-0.001    0.989+/-0.000    0.037+/-0.000    0.979+/-0.002    0.995+/-0.000  
+  HateBERT-only                        0.868+/-0.001    0.991+/-0.000    0.033+/-0.000    0.981+/-0.001 *  0.997+/-0.000  
+  HateBERT+BiLSTM (Proposed Model)     0.873+/-0.000 *  0.992+/-0.000 *  0.032+/-0.000 *  0.981+/-0.002    0.997+/-0.000 *
+  DistilBERT+LSTM                      0.839+/-0.002    0.988+/-0.000    0.039+/-0.000    0.979+/-0.001    0.996+/-0.000  
+  DistilBERT+BiLSTM                    0.842+/-0.001    0.989+/-0.000    0.038+/-0.000    0.980+/-0.001    0.996+/-0.000  
+  HateBERT+LSTM                        0.855+/-0.001    0.990+/-0.000    0.036+/-0.000    0.980+/-0.001    0.996+/-0.000  
+  --------------------------------------------------------------------------------------
+  * = best per column
+==========================================================================================
+16:35:46  [INFO]  IEEE results figure -> /workspace/Toxic/outputs/ieee_results_table.png
+16:35:46  [INFO]  LaTeX tables saved -> /workspace/Toxic/outputs/ieee_results.tex
+
+----------------------------------------------------------------------
+  LATEX TABLES (paste into paper)
+----------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{Main results: mean $\pm$ std over 3 seeds.}
+\label{tab:main}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Model & Expl-F1$\uparrow$ & Expl-AUC$\uparrow$ & Expl-Hamm$\downarrow$ & Impl-F1$\uparrow$ & Impl-AUC$\uparrow$ \\
+\midrule
+DistilBERT-only & 0.845$\pm$0.001 & 0.989$\pm$0.000 & 0.037$\pm$0.000 & 0.979$\pm$0.002 & 0.995$\pm$0.000 \\
+HateBERT-only & 0.868$\pm$0.001 & 0.991$\pm$0.000 & 0.033$\pm$0.000 & 0.981$\pm$0.001 & 0.997$\pm$0.000 \\
+HateBERT+BiLSTM (Proposed Model) & 0.873$\pm$0.000 & 0.992$\pm$0.000 & 0.032$\pm$0.000 & 0.981$\pm$0.002 & 0.997$\pm$0.000 \\
+DistilBERT+LSTM & 0.839$\pm$0.002 & 0.988$\pm$0.000 & 0.039$\pm$0.000 & 0.979$\pm$0.001 & 0.996$\pm$0.000 \\
+DistilBERT+BiLSTM & 0.842$\pm$0.001 & 0.989$\pm$0.000 & 0.038$\pm$0.000 & 0.980$\pm$0.001 & 0.996$\pm$0.000 \\
+HateBERT+LSTM & 0.855$\pm$0.001 & 0.990$\pm$0.000 & 0.036$\pm$0.000 & 0.980$\pm$0.001 & 0.996$\pm$0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+----------------------------------------------------------------------
+16:35:46  [INFO]  Seed-variance boxplot saved -> /workspace/Toxic/outputs/seed_variance_boxplot.png
+Multi-seed comparison done. Check outputs/ for ieee_results_table.png, ablation_table.png (if MultiSeedRunner writes it), and seed_variance_boxplot.png.
