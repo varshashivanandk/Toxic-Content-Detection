@@ -8,7 +8,7 @@ The model combines a HateBERT encoder, a 2-layer BiLSTM and attention pooling wi
 
 ```
 code/
-  HateBERT_Ablation_Journal_v9_FIXED_CHECKPOINT.ipynb   main pipeline (training, evaluation, cross-dataset, LIME error analysis, multi-seed runs)
+  HateBERT_Ablation_Journal_Main.ipynb   main pipeline (training, evaluation, cross-dataset, LIME error analysis, multi-seed runs)
   journal_additions_kaggle.ipynb                        significance suite vs. all baselines + cluster summary tables
   archive/HateBERT_BiLSTM_initial.ipynb                 earlier version (does not produce the paper's results)
 Data/                                                   raw datasets: jigsaw, implicit_hate (IHC), SBIC, hatexplain, olid
@@ -51,11 +51,11 @@ results/
 | DistilBERT+LSTM | 0.922 | 0.728 | 0.659 |
 | DistilBERT+BiLSTM | 0.923 | 0.730 | 0.659 |
 | HateBERT+LSTM | 0.920 | 0.752 | 0.681 |
-| **HateBERT+BiLSTM (proposed)** | **0.938** | **0.766** | 0.668 |
+| **HateBERT+BiLSTM (Our model)** | **0.938** | **0.766** | 0.668 |
 
 ## How to run
 
-1. Open `code/HateBERT_Ablation_Journal_v9_FIXED_CHECKPOINT.ipynb` on a GPU machine (the runs above used an NVIDIA A100 20 GB MIG instance, CUDA 11.7, `transformers==4.40.2`).
+1. Open `code/HateBERT_Ablation_Journal_Main.ipynb` on a GPU machine (the runs above used an NVIDIA A100 20 GB MIG instance, CUDA 11.7, `transformers==4.40.2`).
 2. Set the data and output paths in the config cell. The notebook expects preprocessed CSVs (`jigsaw_balanced.csv`, `implicit_hate_preprocessed.csv`, `SBIC_preprocessed.csv`, `hatexplain_preprocessed.csv`, `olid_preprocessed.csv`), derived from the raw files in `Data/`.
 3. Run the cells in order. The multi-seed runner trains all 6 models × 3 seeds (about 5 h on the hardware above).
 4. Then run `code/journal_additions_kaggle.ipynb` for the significance suite and cluster tables. It reads `seed_results_raw.json` and `generalisation_results.json`.
@@ -73,4 +73,5 @@ These describe what the code does, for anyone reproducing or extending the resul
 
 ## Authors
 
-Varsha Shivanand K, Veena Shanmukh Bagildavar, Yashwitha T S, Venessa Chrisy S, Madderla Chiranjeevi — School of Computer Science and Engineering, RV University, Bengaluru.
+Varsha Shivanand K, Veena Shanmukh Bagildavar, Yashwitha T S, Venessa Chrisy S, Madderla Chiranjeevi
+School of Computer Science and Engineering, RV University, Bengaluru.
