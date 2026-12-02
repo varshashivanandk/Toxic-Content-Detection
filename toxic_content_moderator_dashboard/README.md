@@ -9,7 +9,7 @@
 4. `python app.py`, then open http://127.0.0.1:5000
 
 `MOCK=1` shows made-up scores for testing the interface.
-`LIME_SAMPLES=100` makes explanations faster but noisier (the notebook uses 300).
+`LIME_SAMPLES=100` makes explanations faster but noisier (the notebook uses 100 to fasten up but 300 is good).
 
 ## Files
 
