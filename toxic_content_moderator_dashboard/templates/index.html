@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toxic Content Moderator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Toxic Content Moderator</h1>
+    <p class="subtitle">An explainable multi-task deep learning framework for explicit toxicity and implicit hate detection.</p>
+    <ul class="badges" aria-label="Technologies">
+      <li>HateBERT</li><li>BiLSTM</li><li>Attention Pooling</li><li>Multi-Task Learning</li><li>LIME</li>
+    </ul>
+  </div>
+  <nav aria-label="Sections">
+    <div class="wrap">
+      <a href="#overview">Overview</a>
+      <a href="#analyze">Analyze Comment</a>
+      <a href="#architecture">Model Architecture</a>
+      <a href="#explainability">Explainability</a>
+      <a href="#research">Research &amp; Ablation</a>
+      <a href="#evaluation">Evaluation</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <p class="banner" id="mockBanner" hidden>Test mode is on. Predictions and explanations are made up and do not come from the trained model.</p>
+  <p class="banner bad" id="loadError" role="alert" hidden></p>
+
+  <!-- Overview -->
+  <section data-view="overview">
+    <h2>What this system does</h2>
+    <div class="three">
+      <article class="card">
+        <h3>Two kinds of detection</h3>
+        <p>One shared network predicts six explicit toxicity labels and, through a separate head, implicit hate.</p>
+        <a href="#analyze">Analyze a comment</a>
+      </article>
+      <article class="card">
+        <h3>Explainable predictions</h3>
+        <p>LIME creates one shared set of perturbed comments, evaluates each unique version once, and produces a separate word-level explanation for all seven outputs.</p>
+        <a href="#explainability">See an explanation</a>
+      </article>
+      <article class="card">
+        <h3>Experimental validation</h3>
+        <p>Model comparisons across three seeds, and evaluation on datasets beyond the main test set.</p>
+        <a href="#research">Compare models</a>
+      </article>
+    </div>
+
+    <h2>Proposed model, saved results</h2>
+    <p class="muted">Read from the files in the results folder. Each figure has conditions that the linked section explains.</p>
+    <div class="stats" id="overviewStats"></div>
+  </section>
+
+  <!-- Analyze -->
+  <section data-view="analyze" hidden>
+    <div class="analyze">
+      <form class="card" id="form">
+        <label for="text" class="h">Comment</label>
+        <textarea id="text" maxlength="1000" rows="6" placeholder="Type or paste a comment"></textarea>
+        <div class="under">
+          <span class="muted" id="counter">0 / 1000 characters</span>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="primary" id="analyzeBtn">Analyze</button>
+          <button type="button" class="ghost" id="clearBtn">Clear</button>
+        </div>
+        <p class="note bad" id="formError" role="alert" hidden></p>
+        <p class="note" id="progress" role="status" hidden></p>
+      </form>
+
+      <div class="card examples">
+        <h3>Example comments</h3>
+        <p class="muted small">Categories describe the intent of each input. The model may disagree.</p>
+        <div id="examples"></div>
+      </div>
+    </div>
+
+    <p class="empty" id="emptyResults">Results appear here after you analyze a comment.</p>
+
+    <div id="results" hidden aria-live="polite">
+      <p class="note warn" id="stale" hidden>The comment has changed since these results were produced.</p>
+      <h2>Overall classification</h2>
+      <blockquote class="analyzed" id="analyzedText"></blockquote>
+      <div class="stats" id="summary"></div>
+      <p class="note" id="explainReady" hidden>The explanation is ready. <a href="#explainability">View the LIME explanation</a></p>
+
+      <div class="split">
+        <div class="card">
+          <h3>Explicit toxicity
+            <span class="tip" tabindex="0" data-tip="Six independent yes or no scores from one head. They do not add up to 100%.">six labels</span>
+          </h3>
+          <ul class="scores" id="explicitScores"></ul>
+        </div>
+        <div class="card implicit">
+          <h3>Implicit hate
+            <span class="tip" tabindex="0" data-tip="Hate expressed without slurs or openly abusive words. A separate binary head predicts it.">separate head</span>
+          </h3>
+          <ul class="scores" id="implicitScores"></ul>
+          <dl class="facts" id="implicitFacts"></dl>
+        </div>
+      </div>
+      <p class="muted small">The marker on each bar is that output's threshold. An output is flagged when its probability reaches it.</p>
+      <p class="note warn" id="thresholdNote" hidden></p>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section data-view="architecture" hidden>
+    <h2>Model architecture</h2>
+    <p class="muted">HateBERT + BiLSTM + Attention Pooling + Shared Projection. Shapes are per comment, padded to 128 tokens.</p>
+    <ol class="flow" aria-label="Data flow through the model">
+      <li><strong>Input comment</strong><span>Tokenised, 128 tokens</span></li>
+      <li><strong><span class="tip" tabindex="0" data-tip="BERT further pre-trained on posts from banned Reddit communities. The lowest three encoder layers are frozen in training.">HateBERT</span></strong><span>Contextual embeddings</span><code>128 × 768</code></li>
+      <li><strong><span class="tip" tabindex="0" data-tip="A recurrent network that reads the token sequence left to right and right to left. Two layers, 256 units each way.">BiLSTM</span></strong><span>Sequential features</span><code>128 × 512</code></li>
+      <li><strong><span class="tip" tabindex="0" data-tip="A learned weighted average over the 128 positions. In the proposed model, padding positions are not masked out.">Attention pooling</span></strong><span>One weighted summary</span><code>512</code></li>
+      <li><strong><span class="tip" tabindex="0" data-tip="Linear layer, layer normalisation, GELU and dropout. Both heads read its output.">Shared projection</span></strong><span>Features for both tasks</span><code>512</code></li>
+      <li class="heads">
+        <div><strong>Explicit toxicity head</strong><span>512 → 256 → 6 sigmoid scores</span></div>
+        <div class="imp"><strong>Implicit hate head</strong><span>512 → 128 → 1 sigmoid score</span></div>
+      </li>
+    </ol>
+
+    <div class="card lime-aside">
+      <h3>Where LIME fits</h3>
+      <p>LIME is not part of the network and makes no predictions of its own. After the model is trained, LIME creates altered copies of one comment with words removed, runs the model on each copy, and fits a simple local model to estimate each word's influence on one output.</p>
+    </div>
+  </section>
+
+  <!-- Explainability -->
+  <section data-view="explainability" hidden>
+    <h2>LIME explainability</h2>
+    <p class="muted">Inspect all seven label-specific explanations from one shared LIME run. Each output keeps its own word weights.</p>
+    <p class="muted small" id="explainFor">Analyze a comment first. One shared LIME run will explain all seven outputs.</p>
+    <p class="note bad" id="explainError" role="alert" hidden></p>
+    <p class="note" id="explainProgress" role="status" hidden></p>
+    <p class="empty" id="explainEmpty">No explanation yet. It appears here after you analyze a comment.</p>
+
+    <div id="explanation" hidden>
+      <h3 id="explainTitle"></h3>
+      <p class="muted" id="explainMeta"></p>
+      <div class="card lime-original">
+        <h4>Analyzed comment</h4>
+        <blockquote class="analyzed" id="originalText"></blockquote>
+      </div>
+      <div id="limeLabels" class="lime-labels"></div>
+      <p class="muted small">Each panel explains one independent sigmoid output. Positive weights raise that label's local score; negative weights lower it. LIME weights are local surrogate estimates, not attention weights or causal explanations.</p>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section data-view="research" hidden>
+    <h2>Training methodology</h2>
+    <div class="card scroll">
+      <h3>Dataset roles</h3>
+      <table>
+        <thead><tr><th>Dataset</th><th>Role</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><th>Jigsaw Toxic Comment</th><td><span class="tag train">Training and testing</span></td><td>Six explicit labels, split into train, validation and test. Its clean comments are also the non-hate examples for the implicit head.</td></tr>
+          <tr><th>Implicit Hate Corpus (IHC)</th><td><span class="tag train">Training and testing</span></td><td>Positive examples for the implicit hate head, split into train, validation and test.</td></tr>
+          <tr><th>SBIC</th><td><span class="tag train">Training</span></td><td>Extra signal for the "toxic" label only. All other outputs are masked.</td></tr>
+          <tr><th>OLID</th><td><span class="tag both">Split role</span></td><td>80% is added to the main model's training data ("toxic" label only, text normalised). 20% is held out for evaluation.</td></tr>
+          <tr><th>HateXplain</th><td><span class="tag held">Held out</span></td><td>Cross-dataset evaluation only. No model trains on it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card scroll">
+      <h3>Training setups</h3>
+      <table>
+        <thead><tr><th>Method</th><th>Main model</th><th>Six-model comparison</th><th>Ablation runner</th></tr></thead>
+        <tbody>
+          <tr><th><span class="tip" tabindex="0" data-tip="Both heads train together. Total loss is 0.6 times explicit plus 0.4 times implicit. Missing labels are masked.">Multi-task learning</span></th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Loss</th><td>Binary cross-entropy</td><td>Binary cross-entropy</td><td><span class="tip" tabindex="0" data-tip="A loss that down-weights easy examples. Here alpha is 0.25 and gamma is 2.">Focal loss</span></td></tr>
+          <tr><th><span class="tip" tabindex="0" data-tip="Rare positive labels count for more, based on class counts in the training data and capped at 20.">Positive class weighting</span></th><td>Dynamic</td><td>Fixed values</td><td>None</td></tr>
+          <tr><th><span class="tip" tabindex="0" data-tip="OLID rows are drawn three times as often, to give the model more short social media text.">Weighted sampling</span></th><td>OLID × 3</td><td>No</td><td>No</td></tr>
+          <tr><th><span class="tip" tabindex="0" data-tip="Targets of 0 and 1 are softened to 0.025 and 0.975.">Label smoothing</span></th><td>0.05</td><td>No</td><td>No</td></tr>
+          <tr><th><span class="tip" tabindex="0" data-tip="For each explicit label, the threshold from 0.05 to 0.95 with the best validation F1.">Threshold calibration</span></th><td>Six explicit labels</td><td>No, 0.5</td><td>No, 0.5</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Shared settings: AdamW, learning rate 2e-5, weight decay 0.01, batch size 32, 10% warm-up, early stopping.</p>
+    </div>
+
+    <h2>Ablation study</h2>
+    <p class="muted">Each variant is named for the component it removes from the proposed model.</p>
+    <div class="card scroll"><table id="ablationTable"></table></div>
+    
+    <h2>Model comparison across seeds</h2>
+    <div id="seedBlock">
+      <div class="card">
+        <div class="controls plain">
+          <label for="seedMetric">Metric</label>
+          <select id="seedMetric"></select>
+          <span class="muted small" id="seedHint"></span>
+        </div>
+        <div id="seedChart"></div>
+      </div>
+      <div class="card scroll"><table id="seedTable"></table></div>
+    </div>
+    <ul class="caveats">
+      <li>Jigsaw balancing duplicates rare-label rows before the train and test split, so some test comments can also appear in training. Explicit scores may be optimistic.</li>
+      <li>Implicit hate examples come from IHC and non-hate examples from Jigsaw. The implicit score may partly measure telling the two sources apart.</li>
+      <li>This comparison does not use the main model's OLID data, dynamic weights or label smoothing.</li>
+    </ul>
+    <div class="figures" data-figures="seed_variance_boxplot dataset_composition"></div>
+  </section>
+
+  <!-- Evaluation -->
+  <section data-view="evaluation" hidden>
+    <h2>Main model test set</h2>
+    <p class="muted">Saved test results at a threshold of 0.5, not the calibrated thresholds used in the analyzer.</p>
+    <div class="stats" id="testStats"></div>
+    <div class="figures" data-figures="per_label_metrics_bar explicit_confusion_matrices implicit_confusion_matrix roc_curves pr_curves training_curves"></div>
+
+    <h2>Cross-dataset evaluation</h2>
+    <p class="muted">Binary toxic or clean, single run. The proposed model is scored using its "toxic" output.</p>
+    <div id="genBlock">
+      <div class="card">
+        <div class="controls plain">
+          <label for="genMetric">Metric</label>
+          <select id="genMetric"></select>
+          <span class="muted small">Axes do not start at zero. Each dataset has its own axis.</span>
+        </div>
+        <div class="datasets" id="genCharts"></div>
+      </div>
+      <div class="card scroll"><table id="genTable"></table></div>
+    </div>
+    <p class="note" id="significance" hidden></p>
+    <div class="figures" data-figures="confusion_matrices domain_shift_heatmap generalisation_comparison"></div>
+  </section>
+</main>
+
+<div id="tooltip" role="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
